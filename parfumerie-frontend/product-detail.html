@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi Tiết Sản Phẩm – PARFUMERIE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          colors: {
+            gold: { DEFAULT: '#C5A059', light: '#E6C987', dark: '#9A7B38' },
+            darkBg: '#121212',
+            cardBg: '#1E1E1E'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-darkBg text-gray-100 font-sans antialiased selection:bg-gold selection:text-black">
+
+  <!-- HEADER -->
+  <header class="fixed top-0 left-0 w-full z-50 bg-darkBg/90 backdrop-blur-md border-b border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="index.html" class="font-serif text-2xl md:text-3xl font-bold tracking-widest text-gold">PARFUMERIE</a>
+      <nav class="hidden md:flex items-center space-x-8 text-sm uppercase tracking-wider font-medium">
+        <a href="index.html#home" class="hover:text-gold transition-colors">Trang Chủ</a>
+        <a href="index.html#products" class="text-gold transition-colors">Bộ Sưu Tập</a>
+        <a href="gioi-thieu.html" class="hover:text-gold transition-colors">Giới Thiệu</a>
+        <a href="lien-he.html" class="hover:text-gold transition-colors">Liên Hệ</a>
+        <a href="auth.html" id="auth-link" class="hover:text-gold transition-colors">Đăng Nhập</a>
+        <div id="user-menu" class="hidden relative group">
+          <button class="hover:text-gold transition-colors flex items-center gap-1">
+            <i class="fa-regular fa-user"></i>
+            <span id="user-name" class="normal-case tracking-normal text-xs"></span>
+          </button>
+          <div class="absolute right-0 mt-2 w-40 bg-cardBg border border-gray-700 rounded shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all py-2 z-50">
+            <button onclick="logout()" class="w-full text-left px-4 py-2 text-sm hover:bg-darkBg hover:text-gold">Đăng xuất</button>
+          </div>
+        </div>
+      </nav>
+      <div class="flex items-center space-x-6">
+        <button id="cart-btn" class="relative text-gray-200 hover:text-gold transition-colors">
+          <i class="fa-solid fa-bag-shopping text-xl"></i>
+          <span id="cart-count" class="absolute -top-2 -right-2 bg-gold text-black text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+        </button>
+        <button id="menu-btn" class="md:hidden text-gray-200 hover:text-gold text-xl">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-darkBg border-b border-gray-800 px-6 py-4 space-y-3">
+      <a href="index.html" class="block text-sm uppercase tracking-wider hover:text-gold">Trang Chủ</a>
+      <a href="index.html#products" class="block text-sm uppercase tracking-wider hover:text-gold">Bộ Sưu Tập</a>
+      <a href="gioi-thieu.html" class="block text-sm uppercase tracking-wider hover:text-gold">Giới Thiệu</a>
+      <a href="lien-he.html" class="block text-sm uppercase tracking-wider hover:text-gold">Liên Hệ</a>
+      <a href="auth.html" class="block text-sm uppercase tracking-wider hover:text-gold">Đăng Nhập</a>
+    </div>
+  </header>
+
+  <main id="product-main" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <!-- Ảnh -->
+      <div>
+        <div class="relative overflow-hidden bg-black/40 rounded border border-gray-800 h-[420px] mb-4 group">
+          <img id="main-product-img"
+               src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=900&q=80"
+               alt="Product" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+        </div>
+        <div id="product-thumbs" class="grid grid-cols-3 gap-4">
+          <!-- JS fill -->
+        </div>
+      </div>
+
+      <!-- Thông tin -->
+      <div>
+        <span id="product-gender-notes" class="text-xs uppercase tracking-[0.2em] text-gray-400 block mb-2"></span>
+        <h1 id="product-name" class="font-serif text-3xl sm:text-4xl font-bold mb-4">...</h1>
+
+        <div class="flex items-baseline gap-3 mb-6">
+          <span id="product-price" class="font-serif text-2xl font-bold text-gold">0 đ</span>
+          <span id="product-original-price" class="text-gray-500 line-through text-sm"></span>
+          <span id="product-discount" class="hidden bg-red-600 text-white text-xs font-bold px-2 py-1 rounded"></span>
+        </div>
+
+        <div class="space-y-2 text-sm text-gray-400 mb-8">
+          <p>Dung tích: <span id="product-volume" class="text-gray-200"></span></p>
+          <p>Thương hiệu: <span id="product-brand" class="text-gray-200"></span></p>
+          <p>SKU: <span id="product-sku" class="text-gray-200"></span></p>
+          <p id="product-stock" class="text-green-400"></p>
+        </div>
+
+        <p id="product-description" class="text-gray-400 font-light leading-relaxed mb-8"></p>
+
+        <div id="volume-variants" class="mb-6"></div>
+
+        <div class="flex items-center gap-4 mb-6">
+          <div class="flex items-center border border-gray-700 rounded">
+            <button onclick="changeQty(-1)" class="w-10 h-10 hover:text-gold">−</button>
+            <input type="number" id="qty-input" value="1" min="1" max="99"
+                   class="w-12 h-10 bg-transparent text-center text-sm focus:outline-none">
+            <button onclick="changeQty(1)" class="w-10 h-10 hover:text-gold">+</button>
+          </div>
+          <button id="btn-add-cart"
+                  class="flex-1 bg-gold text-black font-semibold py-3 uppercase tracking-wider text-sm hover:bg-gold-light transition">
+            Thêm Vào Giỏ
+          </button>
+        </div>
+
+        <button id="btn-buy-now"
+                class="w-full mb-6 border border-gold text-gold font-semibold py-3 uppercase tracking-wider text-sm hover:bg-gold hover:text-black transition">
+          Mua Ngay
+        </button>
+
+        <a href="index.html#products" class="text-sm text-gray-500 hover:text-gold">
+          ← Quay lại bộ sưu tập
+        </a>
+      </div>
+    </div>
+
+    <!-- Sản phẩm liên quan -->
+    <section id="related-section" class="hidden mt-20">
+      <div class="text-center mb-8">
+        <span class="text-gold uppercase tracking-[0.2em] text-xs font-semibold mb-2 block">Có thể bạn cũng thích</span>
+        <h2 class="font-serif text-2xl md:text-3xl font-bold">Sản Phẩm Liên Quan</h2>
+      </div>
+      <div id="related-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </section>
+  </main>
+
+  <!-- FOOTER (render bởi layout.js) -->
+  <div id="site-footer"></div>
+
+  <!-- CART DRAWER -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 overflow-hidden hidden">
+    <div id="cart-backdrop" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+    <div class="absolute inset-y-0 right-0 max-w-full flex pl-10">
+      <div class="w-screen max-w-md bg-cardBg border-l border-gray-800 flex flex-col shadow-2xl">
+        <div class="p-6 border-b border-gray-800 flex items-center justify-between">
+          <h2 class="font-serif text-xl font-bold flex items-center gap-2">
+            <i class="fa-solid fa-bag-shopping text-gold"></i> Giỏ Hàng
+          </h2>
+          <button id="close-cart" class="text-gray-400 hover:text-gold text-lg">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+        <div class="p-6 border-t border-gray-800 bg-darkBg">
+          <div class="flex justify-between text-base font-semibold mb-4">
+            <span class="text-gray-400">Tổng tạm tính:</span>
+            <span id="cart-total" class="font-serif text-lg text-gold">0 đ</span>
+          </div>
+          <button onclick="checkout()" class="w-full bg-gold text-black font-semibold py-3.5 uppercase tracking-wider text-sm hover:bg-gold-light transition-colors">
+            Tiến Hành Thanh Toán
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="layout.js"></script>
+  <script src="product-detail.js"></script>
+</body>
+</html>

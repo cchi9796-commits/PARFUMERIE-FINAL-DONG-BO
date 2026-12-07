@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng Nhập – PARFUMERIE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          colors: {
+            gold: { DEFAULT: '#C5A059', light: '#E6C987', dark: '#9A7B38' },
+            darkBg: '#121212',
+            cardBg: '#1E1E1E'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-darkBg text-gray-100 font-sans antialiased min-h-screen flex flex-col">
+
+  <header class="w-full bg-darkBg/90 backdrop-blur-md border-b border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="index.html" class="font-serif text-2xl md:text-3xl font-bold tracking-widest text-gold">PARFUMERIE</a>
+      <a href="index.html" class="text-sm text-gray-400 hover:text-gold transition-colors flex items-center gap-2">
+        <i class="fa-solid fa-arrow-left"></i> Về Trang Chủ
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center px-4 py-12">
+    <div class="max-w-md w-full bg-cardBg border border-gray-800 rounded-lg shadow-2xl p-8 relative overflow-hidden">
+      <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-gold to-transparent"></div>
+
+      <div class="text-center mb-8">
+        <span class="text-gold uppercase tracking-[0.2em] text-[10px] font-semibold mb-2 block">Thành viên</span>
+        <h2 class="font-serif text-2xl md:text-3xl font-bold text-gray-100">Đăng Nhập</h2>
+      </div>
+
+      <form id="login-form" class="space-y-5">
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-gray-400 mb-2">Email</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-500">
+              <i class="fa-regular fa-envelope"></i>
+            </span>
+            <input type="email" id="login-email" required placeholder="email@example.com"
+                   class="w-full bg-darkBg border border-gray-800 rounded px-4 py-3 pl-10 text-sm text-gray-200 focus:outline-none focus:border-gold transition-colors">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-gray-400 mb-2">Mật khẩu</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-500">
+              <i class="fa-solid fa-lock"></i>
+            </span>
+            <input type="password" id="login-password" required placeholder="••••••••"
+                   class="w-full bg-darkBg border border-gray-800 rounded px-4 py-3 pl-10 pr-10 text-sm text-gray-200 focus:outline-none focus:border-gold transition-colors">
+            <button type="button" id="toggle-password" class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-gold">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit"
+                class="w-full bg-gold text-black font-semibold py-3.5 uppercase tracking-wider text-sm hover:bg-gold-light transition-colors rounded shadow-lg">
+          Đăng Nhập
+        </button>
+      </form>
+
+      <p class="text-center text-sm text-gray-500 mt-6">
+        Chưa có tài khoản?
+        <a href="register.html" class="text-gold hover:underline ml-1">Đăng ký ngay</a>
+      </p>
+    </div>
+  </main>
+
+  <footer class="bg-cardBg border-t border-gray-800 py-6 text-center text-xs text-gray-500 font-light">
+    &copy; 2026 PARFUMERIE.
+  </footer>
+
+  <script src="api.js"></script>
+  <script src="auth-script.js"></script>
+</body>
+</html>

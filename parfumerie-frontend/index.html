@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PARFUMERIE – Nước Hoa Cao Cấp</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          colors: {
+            gold: { DEFAULT: '#C5A059', light: '#E6C987', dark: '#9A7B38' },
+            darkBg: '#121212',
+            cardBg: '#1E1E1E'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-darkBg text-gray-100 font-sans antialiased selection:bg-gold selection:text-black">
+
+  <!-- HEADER -->
+  <header class="fixed top-0 left-0 w-full z-50 bg-darkBg/90 backdrop-blur-md border-b border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="index.html" class="font-serif text-2xl md:text-3xl font-bold tracking-widest text-gold">PARFUMERIE</a>
+
+      <nav class="hidden md:flex items-center space-x-6 text-sm uppercase tracking-wider font-medium">
+        <a href="#home" class="hover:text-gold transition-colors">Trang Chủ</a>
+        <a href="#products" class="hover:text-gold transition-colors">Bộ Sưu Tập</a>
+        <a href="gioi-thieu.html" class="hover:text-gold transition-colors">Giới Thiệu</a>
+        <a href="lien-he.html" class="hover:text-gold transition-colors">Liên Hệ</a>
+        <a href="auth.html" id="auth-link" class="hover:text-gold transition-colors">Đăng Nhập</a>
+        <div id="user-menu" class="hidden relative group">
+          <button class="hover:text-gold transition-colors flex items-center gap-1 normal-case tracking-normal">
+            <i class="fa-regular fa-user"></i>
+            <span id="user-name" class="text-xs max-w-[100px] truncate"></span>
+          </button>
+          <div class="absolute right-0 mt-2 w-44 bg-cardBg border border-gray-700 rounded shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all py-2 z-50 normal-case tracking-normal">
+            <a href="account.html" class="block px-4 py-2 text-sm hover:bg-darkBg hover:text-gold">Tài khoản</a>
+            <a href="orders.html" class="block px-4 py-2 text-sm hover:bg-darkBg hover:text-gold">Đơn hàng của tôi</a>
+            <a href="admin.html" id="admin-link" class="hidden block px-4 py-2 text-sm hover:bg-darkBg hover:text-gold">Quản trị</a>
+            <button onclick="logout()" class="w-full text-left px-4 py-2 text-sm hover:bg-darkBg hover:text-gold">Đăng xuất</button>
+          </div>
+        </div>
+      </nav>
+
+      <div class="flex items-center space-x-6">
+        <button id="cart-btn" class="relative text-gray-200 hover:text-gold transition-colors focus:outline-none">
+          <i class="fa-solid fa-bag-shopping text-xl"></i>
+          <span id="cart-count" class="absolute -top-2 -right-2 bg-gold text-black text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+        </button>
+        <button id="menu-btn" class="md:hidden text-gray-200 hover:text-gold focus:outline-none text-xl">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-darkBg border-b border-gray-800 px-6 py-4 space-y-3">
+      <a href="#home" class="block text-sm uppercase tracking-wider hover:text-gold">Trang Chủ</a>
+      <a href="#products" class="block text-sm uppercase tracking-wider hover:text-gold">Bộ Sưu Tập</a>
+      <a href="gioi-thieu.html" class="block text-sm uppercase tracking-wider hover:text-gold">Giới Thiệu</a>
+      <a href="lien-he.html" class="block text-sm uppercase tracking-wider hover:text-gold">Liên Hệ</a>
+      <a href="account.html" class="block text-sm uppercase tracking-wider hover:text-gold">Tài khoản</a>
+      <a href="orders.html" class="block text-sm uppercase tracking-wider hover:text-gold">Đơn hàng</a>
+      <a href="auth.html" class="block text-sm uppercase tracking-wider hover:text-gold">Đăng Nhập</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="relative min-h-[70vh] flex items-center justify-center pt-20 overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1615397349754-cfa2066a298e?auto=format&fit=crop&w=1920&q=80"
+           alt="Perfume Hero" class="w-full h-full object-cover opacity-30">
+      <div class="absolute inset-0 bg-gradient-to-t from-darkBg via-darkBg/60 to-transparent"></div>
+    </div>
+    <div class="relative z-10 max-w-4xl mx-auto text-center px-4 sm:px-6 py-16">
+      <span class="text-gold uppercase tracking-[0.3em] text-xs sm:text-sm font-semibold mb-4 block">Nghệ thuật điều hương</span>
+      <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-6 leading-tight">
+        Hương Thơm Định Nghĩa <span class="text-gold italic font-normal">Phong Cách</span> Của Bạn
+      </h1>
+      <p class="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto mb-10 font-light">
+        Khám phá những nốt hương tinh tế được chắt lọc từ thiên nhiên.
+      </p>
+      <a href="#products" class="inline-block bg-gold text-black font-semibold px-8 py-4 hover:bg-gold-light transition-all tracking-wider uppercase text-sm">
+        Khám Phá Ngay
+      </a>
+    </div>
+  </section>
+
+  <!-- PRODUCTS + FILTERS -->
+  <section id="products" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10">
+      <span class="text-gold uppercase tracking-[0.2em] text-xs font-semibold mb-3 block">Bộ sưu tập</span>
+      <h2 class="font-serif text-3xl md:text-4xl font-bold">Sản Phẩm</h2>
+    </div>
+
+    <!-- Filter bar -->
+    <div class="bg-cardBg border border-gray-800 rounded-lg p-4 mb-8 flex flex-col md:flex-row gap-3 items-stretch md:items-center flex-wrap">
+      <div class="flex-1 min-w-[180px] relative">
+        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-sm"></i>
+        <input type="text" id="search-input" placeholder="Tìm theo tên, mùi hương..."
+               class="w-full bg-darkBg border border-gray-700 rounded pl-9 pr-3 py-2.5 text-sm focus:outline-none focus:border-gold">
+      </div>
+      <select id="filter-gender" class="bg-darkBg border border-gray-700 rounded px-3 py-2.5 text-sm focus:outline-none focus:border-gold">
+        <option value="">Tất cả giới tính</option>
+        <option value="NAM">Nam</option>
+        <option value="NU">Nữ</option>
+        <option value="UNISEX">Unisex</option>
+      </select>
+      <select id="filter-brand" class="bg-darkBg border border-gray-700 rounded px-3 py-2.5 text-sm focus:outline-none focus:border-gold">
+        <option value="">Tất cả thương hiệu</option>
+      </select>
+      <select id="filter-price" class="bg-darkBg border border-gray-700 rounded px-3 py-2.5 text-sm focus:outline-none focus:border-gold">
+        <option value="">Tất cả mức giá</option>
+        <option value="0-1000000">Dưới 1.000.000đ</option>
+        <option value="1000000-3000000">1.000.000đ – 3.000.000đ</option>
+        <option value="3000000-5000000">3.000.000đ – 5.000.000đ</option>
+        <option value="5000000-">Trên 5.000.000đ</option>
+      </select>
+      <select id="filter-sort" class="bg-darkBg border border-gray-700 rounded px-3 py-2.5 text-sm focus:outline-none focus:border-gold">
+        <option value="newest">Mới nhất</option>
+        <option value="price_asc">Giá tăng dần</option>
+        <option value="price_desc">Giá giảm dần</option>
+        <option value="name">Tên A-Z</option>
+      </select>
+      <button id="search-btn" class="bg-gold text-black font-semibold px-5 py-2.5 text-sm uppercase tracking-wider hover:bg-gold-light transition rounded">
+        Lọc
+      </button>
+      <button id="reset-filters" class="border border-gray-700 text-gray-400 hover:text-gold hover:border-gold px-4 py-2.5 text-sm rounded transition">
+        Xóa lọc
+      </button>
+    </div>
+
+    <p id="result-info" class="text-sm text-gray-500 mb-6"></p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="product-grid">
+      <!-- JS render -->
+    </div>
+
+    <div class="text-center mt-10">
+      <button id="load-more-btn" class="hidden border border-gold text-gold hover:bg-gold hover:text-black px-8 py-3 text-sm uppercase tracking-wider font-semibold transition rounded">
+        Xem thêm
+      </button>
+    </div>
+  </section>
+
+  <!-- FOOTER (render bởi layout.js) -->
+  <div id="site-footer"></div>
+
+  <!-- CART DRAWER -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 overflow-hidden hidden">
+    <div id="cart-backdrop" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+    <div class="absolute inset-y-0 right-0 max-w-full flex pl-10">
+      <div class="w-screen max-w-md bg-cardBg border-l border-gray-800 flex flex-col shadow-2xl">
+        <div class="p-6 border-b border-gray-800 flex items-center justify-between">
+          <h2 class="font-serif text-xl font-bold flex items-center gap-2">
+            <i class="fa-solid fa-bag-shopping text-gold"></i> Giỏ Hàng
+          </h2>
+          <button id="close-cart" class="text-gray-400 hover:text-gold text-lg"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+        <div class="p-6 border-t border-gray-800 bg-darkBg">
+          <div class="flex justify-between text-base font-semibold mb-4">
+            <span class="text-gray-400">Tổng tạm tính:</span>
+            <span id="cart-total" class="font-serif text-lg text-gold">0 đ</span>
+          </div>
+          <button onclick="checkout()" class="w-full bg-gold text-black font-semibold py-3.5 uppercase tracking-wider text-sm hover:bg-gold-light transition-colors">
+            Tiến Hành Thanh Toán
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="layout.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản Trị – PARFUMERIE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { serif: ['"Playfair Display"', 'serif'], sans: ['"Inter"', 'sans-serif'] },
+          colors: { gold: { DEFAULT: '#C5A059', light: '#E6C987' }, darkBg: '#121212', cardBg: '#1E1E1E' }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-darkBg text-gray-100 font-sans antialiased min-h-screen">
+  <header class="w-full bg-darkBg border-b border-gray-800">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="font-serif text-xl font-bold tracking-widest text-gold">PARFUMERIE</a>
+        <span class="text-xs bg-gold/20 text-gold px-2 py-0.5 rounded">ADMIN</span>
+      </div>
+      <a href="index.html" class="text-sm text-gray-400 hover:text-gold">← Về trang chủ</a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8">
+    <!-- Tabs -->
+    <div class="flex gap-2 mb-6 border-b border-gray-800 pb-2">
+      <button id="tab-dashboard" onclick="switchTab('dashboard')"
+              class="px-4 py-2 text-sm font-semibold rounded transition bg-gold text-black">Tổng quan</button>
+      <button id="tab-orders" onclick="switchTab('orders')"
+              class="px-4 py-2 text-sm font-semibold rounded transition text-gray-400 hover:text-gold">Đơn hàng</button>
+      <button id="tab-products" onclick="switchTab('products')"
+              class="px-4 py-2 text-sm font-semibold rounded transition text-gray-400 hover:text-gold">Sản phẩm</button>
+    </div>
+
+    <!-- DASHBOARD TAB -->
+    <div id="panel-dashboard">
+      <div class="flex flex-wrap items-center gap-3 mb-4">
+        <label class="text-sm text-gray-400" for="stats-days">Khoảng thời gian</label>
+        <select id="stats-days" onchange="loadDashboard()" class="bg-cardBg border border-gray-700 rounded px-3 py-2 text-sm focus:outline-none focus:border-gold">
+          <option value="7">7 ngày gần nhất</option>
+          <option value="30" selected>30 ngày gần nhất</option>
+          <option value="90">90 ngày gần nhất</option>
+        </select>
+        <button onclick="loadDashboard()" class="border border-gray-700 px-3 py-2 text-sm rounded hover:border-gold hover:text-gold transition">
+          <i class="fa-solid fa-rotate"></i> Làm mới
+        </button>
+      </div>
+
+      <div id="dashboard-cards" class="grid grid-cols-2 lg:grid-cols-3 gap-3 mb-6">
+        <p class="col-span-full text-gray-500 text-center py-8">Đang tải...</p>
+      </div>
+
+      <div class="bg-cardBg border border-gray-800 rounded-lg p-4 mb-6">
+        <div class="flex flex-wrap justify-between items-baseline gap-2 mb-3">
+          <h3 class="font-serif font-bold">Doanh thu theo ngày</h3>
+          <p id="chart-summary" class="text-xs text-gray-500"></p>
+        </div>
+        <div id="revenue-chart"></div>
+        <p class="text-xs text-gray-600 mt-2">Doanh thu tính trên đơn đã thanh toán, không tính đơn đã hủy.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-cardBg border border-gray-800 rounded-lg p-4">
+          <h3 class="font-serif font-bold mb-3">Đơn hàng theo trạng thái</h3>
+          <div id="status-chart" class="space-y-2"></div>
+        </div>
+        <div class="bg-cardBg border border-gray-800 rounded-lg p-4">
+          <h3 class="font-serif font-bold mb-3">Sản phẩm bán chạy</h3>
+          <div id="top-products" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <div class="bg-cardBg border border-gray-800 rounded-lg p-4 mt-6">
+        <h3 class="font-serif font-bold mb-3">Sản phẩm sắp hết hàng (tồn kho ≤ 5)</h3>
+        <div id="low-stock"></div>
+      </div>
+    </div>
+
+    <!-- ORDERS TAB -->
+    <div id="panel-orders" class="hidden">
+      <div class="flex flex-wrap gap-3 mb-4 items-center">
+        <select id="order-status-filter" class="bg-cardBg border border-gray-700 rounded px-3 py-2 text-sm focus:outline-none focus:border-gold">
+          <option value="">Tất cả trạng thái</option>
+          <option value="PENDING">Chờ xác nhận</option>
+          <option value="CONFIRMED">Đã xác nhận</option>
+          <option value="SHIPPING">Đang giao</option>
+          <option value="DELIVERED">Đã giao</option>
+          <option value="CANCELLED">Đã hủy</option>
+        </select>
+        <button onclick="ordersPage = 0; loadAdminOrders()" class="bg-gold text-black px-4 py-2 text-sm font-semibold rounded hover:bg-gold-light">Lọc</button>
+      </div>
+      <div id="admin-orders" class="space-y-3">
+        <p class="text-gray-500 text-center py-8">Đang tải...</p>
+      </div>
+      <div class="flex justify-center gap-2 mt-4">
+        <button id="orders-prev" onclick="ordersPage--; loadAdminOrders()" class="hidden px-3 py-1 border border-gray-700 rounded text-sm hover:border-gold">← Trước</button>
+        <span id="orders-page-info" class="text-sm text-gray-500 self-center"></span>
+        <button id="orders-next" onclick="ordersPage++; loadAdminOrders()" class="hidden px-3 py-1 border border-gray-700 rounded text-sm hover:border-gold">Sau →</button>
+      </div>
+    </div>
+
+    <!-- PRODUCTS TAB -->
+    <div id="panel-products" class="hidden">
+      <div class="flex flex-wrap gap-3 mb-4 items-center">
+        <input type="text" id="admin-product-keyword" placeholder="Tìm sản phẩm..."
+               class="bg-cardBg border border-gray-700 rounded px-3 py-2 text-sm focus:outline-none focus:border-gold">
+        <select id="admin-product-status" class="bg-cardBg border border-gray-700 rounded px-3 py-2 text-sm">
+          <option value="">Tất cả trạng thái</option>
+          <option value="ACTIVE">Đang bán</option>
+          <option value="INACTIVE">Ngừng bán</option>
+        </select>
+        <button onclick="productsPage = 0; loadAdminProducts()" class="bg-gold text-black px-4 py-2 text-sm font-semibold rounded hover:bg-gold-light">Lọc</button>
+        <button onclick="openProductForm()" class="ml-auto border border-gold text-gold px-4 py-2 text-sm font-semibold rounded hover:bg-gold hover:text-black transition">
+          + Thêm sản phẩm
+        </button>
+      </div>
+      <div id="admin-products" class="overflow-x-auto">
+        <p class="text-gray-500 text-center py-8">Đang tải...</p>
+      </div>
+      <div class="flex justify-center gap-2 mt-4">
+        <button id="products-prev" onclick="productsPage--; loadAdminProducts()" class="hidden px-3 py-1 border border-gray-700 rounded text-sm hover:border-gold">← Trước</button>
+        <span id="products-page-info" class="text-sm text-gray-500 self-center"></span>
+        <button id="products-next" onclick="productsPage++; loadAdminProducts()" class="hidden px-3 py-1 border border-gray-700 rounded text-sm hover:border-gold">Sau →</button>
+      </div>
+    </div>
+
+    <!-- Product form modal -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4">
+      <div class="bg-cardBg border border-gray-800 rounded-lg w-full max-w-lg max-h-[90vh] overflow-y-auto p-6">
+        <div class="flex justify-between items-center mb-4">
+          <h3 id="product-modal-title" class="font-serif text-lg font-bold">Thêm sản phẩm</h3>
+          <button onclick="closeProductForm()" class="text-gray-400 hover:text-gold"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <form id="product-form" class="space-y-3 text-sm">
+          <input type="hidden" id="pf-id">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs text-gray-400">Danh mục *</label>
+              <select id="pf-categoryId" required class="w-full bg-darkBg border border-gray-700 rounded px-3 py-2 focus:outline-none focus:border-gold"></select>
+            </div>
+            <div>
+              <label class="text-xs text-gray-400">Thương hiệu *</label>
+              <select id="pf-brandId" required class="w-full bg-darkBg border border-gray-700 rounded px-3 py-2 focus:outline-none focus:border-gold"></select>
+            </div>
+          </div>
+          <div>
+            <label class="text-xs text-gray-400">SKU *</label>
+            <input type="text" id="pf-sku" required class="w-full bg-darkBg border border-gray-700 rounded px-3 py-2 focus:outline-none focus:border-gold">
+          </div>
+          <div>
+            <label class="text-xs text-gray-400">Tên sản phẩm *</label>
+            <input type="text" id="pf-name" required class="w-full bg-darkBg border border-gray-700 rounded px-3 py-2 focus:outline-none focus:border-gold">
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs text-gray-400">Giá *</label>
+              <input type="number" id="pf-price" required min="0" class="w-full bg-darkBg border border-gray-700 rounded px-3 py-2 focus:outline-none focus:border-gold">
+            </div>
+            <div>
+              <label class="text-xs text-gray-400">Giá gốc</label>
+              <input type="number" id="pf-originalPrice" min="0" class="w-full bg-darkBg border border-gray-700 rounded px-3 py-2 focus:outline-none focus:border-gold">
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="text-xs text-gray-400">Giới tính *</label>
+              <select id="pf-gender" class="w-full bg-darkBg border border-gray-700 rounded px-3 py-2">
+                <option value="NAM">Nam</option>
+                <option value="NU">Nữ</option>
+                <option value="UNISEX">Unisex</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs text-gray-400">Dung tích</label>
+              <input type="text" id="pf-volume" placeholder="100ml" class="w-full bg-darkBg border border-gray-700 rounded px-3 py-2 focus:outline-none focus:border-gold">
+            </div>
+            <div>
+              <label class="text-xs text-gray-400">Tồn kho *</label>
+              <input type="number" id="pf-stock" required min="0" value="10" class="w-full bg-darkBg border border-gray-700 rounded px-3 py-2 focus:outline-none focus:border-gold">
+            </div>
+          </div>
+          <div>
+            <label class="text-xs text-gray-400">Nốt hương</label>
+            <input type="text" id="pf-notes" class="w-full bg-darkBg border border-gray-700 rounded px-3 py-2 focus:outline-none focus:border-gold">
+          </div>
+          <div>
+            <label class="text-xs text-gray-400">Nồng độ</label>
+            <input type="text" id="pf-concentration" placeholder="Eau de Parfum" class="w-full bg-darkBg border border-gray-700 rounded px-3 py-2 focus:outline-none focus:border-gold">
+          </div>
+          <div>
+            <label class="text-xs text-gray-400">Mô tả</label>
+            <textarea id="pf-description" rows="2" class="w-full bg-darkBg border border-gray-700 rounded px-3 py-2 focus:outline-none focus:border-gold resize-none"></textarea>
+          </div>
+          <div>
+            <label class="text-xs text-gray-400">URL ảnh (mỗi dòng 1 URL, dòng đầu = ảnh chính)</label>
+            <textarea id="pf-images" rows="2" placeholder="https://..." class="w-full bg-darkBg border border-gray-700 rounded px-3 py-2 focus:outline-none focus:border-gold resize-none"></textarea>
+          </div>
+          <div class="flex gap-3 items-center">
+            <label class="flex items-center gap-2 text-sm">
+              <input type="checkbox" id="pf-featured" class="accent-gold"> Nổi bật
+            </label>
+            <select id="pf-status" class="bg-darkBg border border-gray-700 rounded px-3 py-2 text-sm ml-auto">
+              <option value="ACTIVE">ACTIVE</option>
+              <option value="INACTIVE">INACTIVE</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full bg-gold text-black font-semibold py-2.5 rounded hover:bg-gold-light transition">
+            Lưu sản phẩm
+          </button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="api.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

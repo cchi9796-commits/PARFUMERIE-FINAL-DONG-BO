@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chính sách – PARFUMERIE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { serif: ['"Playfair Display"', 'serif'], sans: ['"Inter"', 'sans-serif'] },
+          colors: { gold: { DEFAULT: '#C5A059', light: '#E6C987', dark: '#9A7B38' }, darkBg: '#121212', cardBg: '#1E1E1E' }
+        }
+      }
+    }
+  </script>
+</head>
+<body data-static class="bg-darkBg text-gray-100 font-sans antialiased selection:bg-gold selection:text-black">
+
+  <!-- HEADER -->
+  <header class="fixed top-0 left-0 w-full z-50 bg-darkBg/90 backdrop-blur-md border-b border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="index.html" class="font-serif text-2xl md:text-3xl font-bold tracking-widest text-gold">PARFUMERIE</a>
+      <nav class="hidden md:flex items-center space-x-6 text-sm uppercase tracking-wider font-medium">
+        <a href="index.html" class="hover:text-gold transition-colors">Trang Chủ</a>
+        <a href="index.html#products" class="hover:text-gold transition-colors">Bộ Sưu Tập</a>
+        <a href="gioi-thieu.html" class="hover:text-gold transition-colors">Giới Thiệu</a>
+        <a href="lien-he.html" class="hover:text-gold transition-colors">Liên Hệ</a>
+        <a href="chinh-sach.html" class="text-gold transition-colors">Chính Sách</a>
+        <a href="auth.html" id="auth-link" class="hover:text-gold transition-colors">Đăng Nhập</a>
+        <div id="user-menu" class="hidden relative group">
+          <button class="hover:text-gold transition-colors flex items-center gap-1 normal-case tracking-normal">
+            <i class="fa-regular fa-user"></i>
+            <span id="user-name" class="text-xs max-w-[100px] truncate"></span>
+          </button>
+          <div class="absolute right-0 mt-2 w-44 bg-cardBg border border-gray-700 rounded shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all py-2 z-50 normal-case tracking-normal">
+            <a href="account.html" class="block px-4 py-2 text-sm hover:bg-darkBg hover:text-gold">Tài khoản</a>
+            <a href="orders.html" class="block px-4 py-2 text-sm hover:bg-darkBg hover:text-gold">Đơn hàng của tôi</a>
+            <a href="admin.html" id="admin-link" class="hidden block px-4 py-2 text-sm hover:bg-darkBg hover:text-gold">Quản trị</a>
+            <button onclick="logout()" class="w-full text-left px-4 py-2 text-sm hover:bg-darkBg hover:text-gold">Đăng xuất</button>
+          </div>
+        </div>
+      </nav>
+      <button id="menu-btn" class="md:hidden text-gray-200 hover:text-gold focus:outline-none text-xl">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-darkBg border-b border-gray-800 px-6 py-4 space-y-3">
+      <a href="index.html" class="block text-sm uppercase tracking-wider hover:text-gold">Trang Chủ</a>
+      <a href="index.html#products" class="block text-sm uppercase tracking-wider hover:text-gold">Bộ Sưu Tập</a>
+      <a href="gioi-thieu.html" class="block text-sm uppercase tracking-wider hover:text-gold">Giới Thiệu</a>
+      <a href="lien-he.html" class="block text-sm uppercase tracking-wider hover:text-gold">Liên Hệ</a>
+      <a href="chinh-sach.html" class="block text-sm uppercase tracking-wider hover:text-gold">Chính Sách</a>
+      <a href="account.html" class="block text-sm uppercase tracking-wider hover:text-gold">Tài khoản</a>
+      <a href="orders.html" class="block text-sm uppercase tracking-wider hover:text-gold">Đơn hàng</a>
+      <a href="auth.html" class="block text-sm uppercase tracking-wider hover:text-gold">Đăng Nhập</a>
+    </div>
+  </header>
+
+  <main class="pt-28 pb-20">
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 text-center mb-14">
+      <span class="text-gold uppercase tracking-[0.25em] text-xs font-semibold mb-3 block">Chính sách</span>
+      <h1 class="font-serif text-4xl md:text-5xl font-bold mb-4">Chính Sách Cửa Hàng</h1>
+      <p class="text-gray-400 font-light max-w-2xl mx-auto">Thông tin về mua hàng, giao hàng, đổi trả và bảo mật để bạn yên tâm mua sắm.</p>
+    </section>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-4 gap-10">
+      <aside class="lg:col-span-1">
+        <nav class="lg:sticky lg:top-28 bg-cardBg border border-gray-800 rounded p-5 text-sm space-y-3">
+          <a href="#mua-hang" class="block text-gray-300 hover:text-gold">Mua hàng &amp; thanh toán</a>
+          <a href="#giao-hang" class="block text-gray-300 hover:text-gold">Giao hàng</a>
+          <a href="#doi-tra" class="block text-gray-300 hover:text-gold">Đổi trả</a>
+          <a href="#bao-mat" class="block text-gray-300 hover:text-gold">Bảo mật thông tin</a>
+        </nav>
+      </aside>
+      <div class="lg:col-span-3">
+      <section id="mua-hang" class="scroll-mt-28 mb-14">
+        <h2 class="font-serif text-2xl font-bold mb-4 text-gold">Mua hàng &amp; thanh toán</h2>
+        <div class="text-gray-300 font-light leading-relaxed space-y-3">
+          <p>Để đặt hàng, bạn cần có tài khoản. Quy trình gồm: chọn sản phẩm và thêm vào giỏ, vào trang thanh toán để nhập thông tin nhận hàng, chọn phương thức thanh toán, rồi theo dõi đơn trong mục <a href="orders.html" class="text-gold hover:underline">Đơn hàng của tôi</a>.</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><b class="font-semibold text-gray-200">Thanh toán khi nhận hàng (COD):</b> thanh toán cho nhân viên giao hàng khi nhận sản phẩm.</li>
+            <li><b class="font-semibold text-gray-200">Chuyển khoản (VietQR):</b> hệ thống hiển thị mã QR đúng số tiền, nội dung chuyển khoản là mã đơn hàng. Cửa hàng sẽ xác nhận sau khi nhận được tiền.</li>
+            <li>Thanh toán trực tuyến bằng thẻ hiện chưa được hỗ trợ.</li>
+          </ul>
+          <p>Bạn có thể tự hủy đơn trong mục Đơn hàng của tôi khi đơn đang ở trạng thái <i>Chờ xác nhận</i>. Sau khi cửa hàng đã xác nhận, vui lòng liên hệ để được hỗ trợ.</p>
+        </div>
+      </section>      <section id="giao-hang" class="scroll-mt-28 mb-14">
+        <h2 class="font-serif text-2xl font-bold mb-4 text-gold">Giao hàng</h2>
+        <div class="text-gray-300 font-light leading-relaxed space-y-3">
+          <ul class="list-disc pl-5 space-y-1">
+            <li>Phí giao hàng: <b class="font-semibold text-gray-200">30.000đ</b>; <b class="font-semibold text-gray-200">miễn phí</b> cho đơn hàng từ 1.000.000đ.</li>
+            <li>Thời gian giao dự kiến: 1 – 3 ngày làm việc với nội thành, 3 – 5 ngày làm việc với các tỉnh thành khác.</li>
+            <li>Bạn nên kiểm tra kiện hàng (còn nguyên niêm phong, đúng sản phẩm) trước khi nhận.</li>
+          </ul>
+        </div>
+      </section>      <section id="doi-tra" class="scroll-mt-28 mb-14">
+        <h2 class="font-serif text-2xl font-bold mb-4 text-gold">Đổi trả</h2>
+        <div class="text-gray-300 font-light leading-relaxed space-y-3">
+          <ul class="list-disc pl-5 space-y-1">
+            <li>Hỗ trợ đổi/trả trong vòng <b class="font-semibold text-gray-200">3 ngày</b> kể từ khi nhận hàng nếu sản phẩm bị lỗi, hư hỏng khi vận chuyển hoặc giao sai.</li>
+            <li>Sản phẩm cần còn nguyên tem, hộp và chưa qua sử dụng. Vui lòng gửi kèm hình ảnh/video khi mở hàng để được xử lý nhanh.</li>
+            <li>Không áp dụng cho sản phẩm đã sử dụng hoặc hư hỏng do bảo quản không đúng cách.</li>
+            <li>Tiền hoàn lại (nếu có) được chuyển khoản trong 3 – 5 ngày làm việc sau khi cửa hàng nhận lại sản phẩm.</li>
+          </ul>
+        </div>
+      </section>      <section id="bao-mat" class="scroll-mt-28 mb-14">
+        <h2 class="font-serif text-2xl font-bold mb-4 text-gold">Bảo mật thông tin</h2>
+        <div class="text-gray-300 font-light leading-relaxed space-y-3">
+          <ul class="list-disc pl-5 space-y-1">
+            <li>Thông tin thu thập: họ tên, email, số điện thoại, địa chỉ nhận hàng và lịch sử đơn hàng, chỉ dùng để xử lý đơn và hỗ trợ khách hàng.</li>
+            <li>Mật khẩu được mã hóa trước khi lưu trữ; phiên đăng nhập sử dụng mã thông báo (token) lưu trên trình duyệt của bạn và tự hết hạn.</li>
+            <li>Chúng tôi không bán hoặc chia sẻ thông tin cá nhân cho bên thứ ba, ngoại trừ đơn vị vận chuyển khi cần giao hàng.</li>
+            <li>Bạn có thể xem và cập nhật thông tin của mình trong mục <a href="account.html" class="text-gold hover:underline">Tài khoản</a> hoặc liên hệ <a data-shop="email" data-shop-link="mail" class="text-gold hover:underline"></a> để được hỗ trợ.</li>
+          </ul>
+        </div>
+      </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER (render bởi layout.js) -->
+  <div id="site-footer"></div>
+
+  <script src="api.js"></script>
+  <script src="layout.js"></script>
+</body>
+</html>

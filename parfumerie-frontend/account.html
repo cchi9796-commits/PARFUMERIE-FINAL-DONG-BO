@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tài Khoản – PARFUMERIE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { serif: ['"Playfair Display"', 'serif'], sans: ['"Inter"', 'sans-serif'] },
+          colors: { gold: { DEFAULT: '#C5A059', light: '#E6C987' }, darkBg: '#121212', cardBg: '#1E1E1E' }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-darkBg text-gray-100 font-sans antialiased min-h-screen">
+  <header class="w-full bg-darkBg/90 border-b border-gray-800">
+    <div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="index.html" class="font-serif text-xl font-bold tracking-widest text-gold">PARFUMERIE</a>
+      <a href="index.html" class="text-sm text-gray-400 hover:text-gold"><i class="fa-solid fa-arrow-left"></i> Trang chủ</a>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-10 space-y-8">
+    <h1 class="font-serif text-2xl font-bold">Tài khoản của tôi</h1>
+
+    <!-- Profile -->
+    <section class="bg-cardBg border border-gray-800 rounded-lg p-6">
+      <h2 class="font-semibold mb-4 flex items-center gap-2"><i class="fa-regular fa-user text-gold"></i> Thông tin cá nhân</h2>
+      <form id="profile-form" class="space-y-4">
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-gray-400 mb-1">Họ tên</label>
+          <input type="text" id="profile-name" required class="w-full bg-darkBg border border-gray-700 rounded px-4 py-2.5 text-sm focus:outline-none focus:border-gold">
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-gray-400 mb-1">Email</label>
+          <input type="email" id="profile-email" disabled class="w-full bg-darkBg/50 border border-gray-800 rounded px-4 py-2.5 text-sm text-gray-500 cursor-not-allowed">
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-gray-400 mb-1">Số điện thoại</label>
+          <input type="tel" id="profile-phone" placeholder="0901234567" class="w-full bg-darkBg border border-gray-700 rounded px-4 py-2.5 text-sm focus:outline-none focus:border-gold">
+        </div>
+        <button type="submit" class="bg-gold text-black font-semibold px-6 py-2.5 text-sm uppercase tracking-wider hover:bg-gold-light transition rounded">
+          Lưu thay đổi
+        </button>
+      </form>
+    </section>
+
+    <!-- Password -->
+    <section class="bg-cardBg border border-gray-800 rounded-lg p-6">
+      <h2 class="font-semibold mb-4 flex items-center gap-2"><i class="fa-solid fa-lock text-gold"></i> Đổi mật khẩu</h2>
+      <form id="password-form" class="space-y-4">
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-gray-400 mb-1">Mật khẩu hiện tại</label>
+          <input type="password" id="current-password" required class="w-full bg-darkBg border border-gray-700 rounded px-4 py-2.5 text-sm focus:outline-none focus:border-gold">
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-gray-400 mb-1">Mật khẩu mới</label>
+          <input type="password" id="new-password" required minlength="6" class="w-full bg-darkBg border border-gray-700 rounded px-4 py-2.5 text-sm focus:outline-none focus:border-gold">
+        </div>
+        <button type="submit" class="border border-gold text-gold font-semibold px-6 py-2.5 text-sm uppercase tracking-wider hover:bg-gold hover:text-black transition rounded">
+          Đổi mật khẩu
+        </button>
+      </form>
+    </section>
+
+    <div class="flex gap-4 text-sm">
+      <a href="orders.html" class="text-gold hover:underline">→ Đơn hàng của tôi</a>
+      <button onclick="logout()" class="text-gray-500 hover:text-red-400">Đăng xuất</button>
+    </div>
+  </main>
+
+  <script src="api.js"></script>
+  <script src="account.js"></script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thanh Toán Đơn Hàng – PARFUMERIE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          colors: {
+            gold: { DEFAULT: '#C5A059', light: '#E6C987', dark: '#9A7B38' },
+            darkBg: '#121212',
+            cardBg: '#1E1E1E'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-darkBg text-gray-100 font-sans antialiased min-h-screen">
+
+  <!-- Header -->
+  <header class="w-full bg-darkBg/90 backdrop-blur-md border-b border-gray-800">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="index.html" class="font-serif text-xl font-bold tracking-widest text-gold">PARFUMERIE</a>
+      <a href="index.html" class="text-sm text-gray-400 hover:text-gold flex items-center gap-2">
+        <i class="fa-solid fa-arrow-left"></i> Tiếp tục mua sắm
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-10">
+    <h1 class="font-serif text-2xl md:text-3xl font-bold text-center mb-8">
+      Thanh Toán Đơn Hàng
+    </h1>
+
+    <!-- Giỏ trống -->
+    <div id="empty-cart-msg" class="hidden text-center py-20">
+      <i class="fa-solid fa-bag-shopping text-4xl text-gray-600 mb-4"></i>
+      <p class="text-gray-400 mb-6">Giỏ hàng của bạn đang trống</p>
+      <a href="index.html#products" class="inline-block bg-gold text-black font-semibold px-6 py-3 text-sm uppercase tracking-wider hover:bg-gold-light transition">
+        Xem sản phẩm
+      </a>
+    </div>
+
+    <!-- Form đặt hàng -->
+    <div id="checkout-form-section" class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+
+      <!-- Cột trái: Form -->
+      <div class="lg:col-span-3">
+        <form id="checkout-form" class="bg-cardBg border border-gray-800 rounded-lg p-6 space-y-5">
+          <h2 class="font-serif text-lg font-semibold mb-2 flex items-center gap-2">
+            <i class="fa-solid fa-truck text-gold"></i> Thông tin giao hàng
+          </h2>
+
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-gray-400 mb-1.5">Họ và tên người nhận *</label>
+            <input type="text" id="recipient-name" required
+                   class="w-full bg-darkBg border border-gray-700 rounded px-4 py-3 text-sm focus:outline-none focus:border-gold transition"
+                   placeholder="Nguyễn Văn A">
+          </div>
+
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-gray-400 mb-1.5">Số điện thoại *</label>
+            <input type="tel" id="recipient-phone" required
+                   class="w-full bg-darkBg border border-gray-700 rounded px-4 py-3 text-sm focus:outline-none focus:border-gold transition"
+                   placeholder="0901234567">
+          </div>
+
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-gray-400 mb-1.5">Địa chỉ giao hàng *</label>
+            <textarea id="shipping-address" required rows="3"
+                      class="w-full bg-darkBg border border-gray-700 rounded px-4 py-3 text-sm focus:outline-none focus:border-gold transition resize-none"
+                      placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-gray-400 mb-1.5">Ghi chú (tuỳ chọn)</label>
+            <input type="text" id="order-note"
+                   class="w-full bg-darkBg border border-gray-700 rounded px-4 py-3 text-sm focus:outline-none focus:border-gold transition"
+                   placeholder="Ghi chú cho đơn hàng...">
+          </div>
+
+          <div>
+            <label class="block text-xs uppercase tracking-wider text-gray-400 mb-3">Phương thức thanh toán *</label>
+            <div class="space-y-3">
+              <label class="flex items-center gap-3 p-3 border border-gray-700 rounded cursor-pointer hover:border-gold/50 transition has-[:checked]:border-gold has-[:checked]:bg-gold/5">
+                <input type="radio" name="paymentMethod" value="COD" checked class="accent-gold">
+                <div>
+                  <span class="text-sm font-medium">Thanh toán khi nhận hàng (COD)</span>
+                  <p class="text-xs text-gray-500">Trả tiền mặt cho shipper khi nhận hàng</p>
+                </div>
+              </label>
+              <label class="flex items-center gap-3 p-3 border border-gray-700 rounded cursor-pointer hover:border-gold/50 transition has-[:checked]:border-gold has-[:checked]:bg-gold/5">
+                <input type="radio" name="paymentMethod" value="BANK_TRANSFER" class="accent-gold">
+                <div>
+                  <span class="text-sm font-medium">Chuyển khoản ngân hàng</span>
+                  <p class="text-xs text-gray-500">Quét QR VietQR – hệ thống xác nhận sau khi nhận tiền</p>
+                </div>
+              </label>
+            </div>
+            <p id="payment-hint" class="text-xs text-gray-500 mt-2">Thanh toán khi nhận hàng (COD). Bạn sẽ trả tiền cho shipper.</p>
+          </div>
+
+          <button type="submit" id="btn-place-order"
+                  class="w-full bg-gold text-black font-semibold py-3.5 uppercase tracking-wider text-sm hover:bg-gold-light transition rounded mt-2">
+            Đặt hàng
+          </button>
+        </form>
+      </div>
+
+      <!-- Cột phải: Tóm tắt đơn -->
+      <div class="lg:col-span-2">
+        <div class="bg-cardBg border border-gray-800 rounded-lg p-6 sticky top-6">
+          <h2 class="font-serif text-lg font-semibold mb-4 flex items-center gap-2">
+            <i class="fa-solid fa-receipt text-gold"></i> Đơn hàng của bạn
+          </h2>
+          <div id="order-items" class="max-h-64 overflow-y-auto mb-4">
+            <!-- JS fill -->
+          </div>
+          <div class="border-t border-gray-800 pt-4 space-y-2 text-sm">
+            <div class="flex justify-between">
+              <span class="text-gray-400">Tạm tính</span>
+              <span id="subtotal">0 đ</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-400">Phí vận chuyển</span>
+              <span id="shipping-fee">30.000 đ</span>
+            </div>
+            <div class="flex justify-between text-base font-semibold pt-2 border-t border-gray-800">
+              <span>Tổng cộng</span>
+              <span id="total-amount" class="text-gold font-serif text-lg">0 đ</span>
+            </div>
+            <p class="text-xs text-gray-500 pt-1">Miễn phí ship từ 1.000.000 đ</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kết quả đặt hàng thành công -->
+    <div id="order-success" class="hidden max-w-lg mx-auto">
+      <div class="bg-cardBg border border-gray-800 rounded-lg p-8 text-center">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-green-900/40 flex items-center justify-center">
+          <i class="fa-solid fa-check text-2xl text-green-400"></i>
+        </div>
+        <h2 class="font-serif text-2xl font-bold mb-2">Đặt hàng thành công!</h2>
+        <p class="text-gray-400 text-sm mb-6">Cảm ơn bạn đã mua sắm tại PARFUMERIE</p>
+
+        <div class="bg-darkBg rounded-lg p-4 text-left space-y-2 text-sm mb-6">
+          <div class="flex justify-between">
+            <span class="text-gray-400">Mã đơn hàng</span>
+            <span id="success-order-code" class="font-semibold text-gold"></span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-400">Tổng thanh toán</span>
+            <span id="success-total" class="font-semibold"></span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-400">Trạng thái</span>
+            <span id="success-status" class="text-yellow-400"></span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-400">Thanh toán</span>
+            <span id="success-payment"></span>
+          </div>
+        </div>
+
+        <!-- COD message -->
+        <div id="cod-message" class="hidden mb-6 p-4 bg-blue-900/20 border border-blue-800/40 rounded text-sm text-blue-200">
+          Bạn sẽ thanh toán tiền mặt khi nhận hàng. Nhân viên giao hàng sẽ liên hệ trước khi giao.
+        </div>
+
+        <!-- QR section (BANK_TRANSFER) -->
+        <div id="qr-section" class="hidden mb-6">
+          <h3 class="font-semibold text-gold mb-3">Quét mã QR để chuyển khoản</h3>
+          <div class="bg-white rounded-lg p-4 inline-block mb-4">
+            <img id="qr-image" src="" alt="QR thanh toán" class="w-48 h-48 mx-auto">
+          </div>
+          <div class="bg-darkBg rounded-lg p-4 text-left text-sm space-y-1.5">
+            <div>Ngân hàng: <strong id="bank-name" class="text-gold"></strong></div>
+            <div>Số tài khoản: <strong id="bank-account"></strong></div>
+            <div>Chủ tài khoản: <strong id="bank-account-name"></strong></div>
+            <div>Số tiền: <strong id="bank-amount" class="text-gold"></strong></div>
+            <div>Nội dung CK: <strong id="bank-content" class="text-yellow-300"></strong></div>
+          </div>
+          <p class="text-xs text-gray-500 mt-3">
+            ⚠️ Vui lòng chuyển khoản đúng số tiền và nội dung. Admin sẽ xác nhận sau khi nhận được tiền.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <a href="index.html" class="bg-gold text-black font-semibold px-6 py-3 text-sm uppercase tracking-wider hover:bg-gold-light transition rounded">
+            Về trang chủ
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="api.js"></script>
+  <script src="checkout.js"></script>
+</body>
+</html>

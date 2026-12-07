@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đơn Hàng Của Tôi – PARFUMERIE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { serif: ['"Playfair Display"', 'serif'], sans: ['"Inter"', 'sans-serif'] },
+          colors: { gold: { DEFAULT: '#C5A059', light: '#E6C987' }, darkBg: '#121212', cardBg: '#1E1E1E' }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-darkBg text-gray-100 font-sans antialiased min-h-screen">
+  <header class="w-full bg-darkBg/90 border-b border-gray-800">
+    <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="index.html" class="font-serif text-xl font-bold tracking-widest text-gold">PARFUMERIE</a>
+      <div class="flex gap-4 text-sm">
+        <a href="account.html" class="text-gray-400 hover:text-gold">Tài khoản</a>
+        <a href="index.html" class="text-gray-400 hover:text-gold">Trang chủ</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-10">
+    <h1 class="font-serif text-2xl font-bold mb-6">Đơn hàng của tôi</h1>
+
+    <!-- List view -->
+    <div id="orders-list" class="space-y-4">
+      <p class="text-gray-500 text-center py-12">Đang tải...</p>
+    </div>
+
+    <!-- Detail view (hidden by default) -->
+    <div id="order-detail" class="hidden">
+      <button onclick="showList()" class="text-sm text-gray-400 hover:text-gold mb-4">
+        <i class="fa-solid fa-arrow-left"></i> Quay lại danh sách
+      </button>
+      <div id="detail-content" class="bg-cardBg border border-gray-800 rounded-lg p-6 space-y-6"></div>
+    </div>
+  </main>
+
+  <script src="api.js"></script>
+  <script src="orders.js"></script>
+</body>
+</html>
